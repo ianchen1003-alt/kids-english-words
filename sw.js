@@ -1,4 +1,4 @@
-const CACHE_NAME='kids-english-words-v2-20261231';
+const CACHE_NAME='kids-english-words-v3-20261231';
 const PRECACHE=["./", "index.html", "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/img-words.bin", "assets/audio-words.bin", "assets/baked-covers.bin", "assets/baked-img-0.bin", "assets/baked-img-1.bin", "assets/baked-img-2.bin", "assets/baked-img-3.bin", "assets/baked-img-4.bin", "assets/baked-img-5.bin", "assets/baked-img-6.bin", "assets/baked-img-7.bin", "assets/baked-img-8.bin", "assets/baked-aud-0.bin", "assets/baked-aud-1.bin", "assets/baked-aud-2.bin", "assets/baked-aud-3.bin"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
